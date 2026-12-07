@@ -1,38 +1,119 @@
 "use client";
 
 import ContactModal from "@/app/components/ContactModal";
+import HeroParticles from "@/app/components/HeroParticles";
 import { BriefcaseIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import Link from "next/link";
 
+// A bullet is either plain text or a bolded heading followed by text.
+type Responsibility = string | { heading: string; text: string };
+
+type Job = {
+  title: string;
+  company: string;
+  period: string;
+  summary?: string;
+  responsibilities: Responsibility[];
+};
+
 export default function Home() {
-  const skills = [
-    "JavaScript",
-    "React",
-    "Express",
-    "Python",
-    "REST APIs",
-    "ADO/Jira",
-    "Git",
-    "FastAPI",
-    "GIS Web Apps",
-    "AWS (EC2, S3, RDS)",
-    "PostgreSQL/RDBS",
-    "PL/SQL",
-    "Linux/Unix",
-    "Containerization",
-    "Databricks",
-    "Digital Ocean",
-    "Next.js",
-    "Tailwinds CSS",
-    "Image Analysis",
-    "AWS Rekognition",
-    "Authentication",
-    "llama.cpp",
-    "AI finetuning",
+  const skillCategories = [
+    {
+      title: "Languages & DBs",
+      skills: [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "PostgreSQL",
+        "PL/SQL",
+        "HTML/CSS",
+        "Java",
+        "MySQL",
+        "Redis",
+      ],
+    },
+    {
+      title: "Frameworks & Libraries",
+      skills: [
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Express",
+        "Electron",
+        "llama.cpp",
+        "pytest",
+        "Vitest",
+      ],
+    },
+    {
+      title: "Cloud & DevOps",
+      skills: [
+        "Azure (Container Apps, ACR, Database for PostgreSQL, VNet, Blob Storage, Entra ID/SSO)",
+        "AWS (EC2, S3, RDS, Aurora)",
+        "GitHub Actions (Federated Credentials)",
+        "CI/CD (Harness)",
+        "Docker",
+        "Kubernetes",
+        "DigitalOcean",
+        "Linux/Unix",
+        "Datadog",
+      ],
+    },
+    {
+      title: "AI Architecture",
+      skills: [
+        "Azure AI Foundry",
+        "Microsoft Copilot Studio",
+        "Model Context Protocol (MCP)",
+        "OpenAI",
+        "Claude Code",
+        "ERP Integrations",
+        "REST APIs",
+        "GIS",
+        "Authentication",
+        "Feature Ownership",
+        "Agile",
+        "Git",
+        "Jira",
+      ],
+    },
   ];
 
-  const workExperience = [
+  const workExperience: Job[] = [
+    {
+      title: "AI Workflow Architect | Lead Full-Stack & Cloud Engineer",
+      company: "HDS Brands",
+      period: "June 2026 - Present",
+      summary:
+        "Spearheaded the 0-to-1 digital transformation for a 134-employee organization, replacing manual spreadsheet-driven operations with a foundational Azure cloud infrastructure and a suite of AI-powered internal and client-facing web applications.",
+      responsibilities: [
+        {
+          heading: "Enterprise Fulfillment & AI CSR Platform",
+          text: "Architected and launched a full-stack giveaway and inventory fulfillment engine (Next.js, TypeScript, React, FastAPI) for enterprise clients including Burns & McDonnell, featuring live redemption analytics, administrative inventory controls, and an Azure AI Foundry Customer Service Representative (CSR) agent that reduced client leadership execution time by 96% (from up to 3 business days to 1 hour) and freed the internal digital department from all-hands-on-deck support during a live event.",
+        },
+        {
+          heading: "Trade Show Apps & AI Proposal Engine",
+          text: "Engineered a mobile-ready trade show web app with QR code booth scanning and Azure Blob Storage integration, pairing real-time attendee interest capture with an AI proposal agent to auto-generate custom sales packages and surface top-30 product demand insights for bulk purchasing & cost savings.",
+        },
+        {
+          heading: "ERP Financial Reporting Engine",
+          text: "Built an automated financial reporting platform integrated directly with the company's ERP system to ingest historical order data, power interactive customer dashboards, and execute scheduled push-reporting workflows.",
+        },
+        {
+          heading: "0-to-1 Azure Cloud & Security Architecture",
+          text: "Designed the company's foundational cloud environment using Azure VNet, Azure Container Registry (ACR), and Azure Container Apps, implementing Microsoft Entra ID (SSO) and GitHub Actions CI/CD pipelines with secretless federated credentials.",
+        },
+        {
+          heading: "Multi-Schema Database Isolation",
+          text: "Architected a centralized Azure Database for PostgreSQL instance utilizing isolated per-application schemas and least-privilege RBAC roles across microservices, background workers, and AI agents to minimize security risks.",
+        },
+        {
+          heading: "AI Governance & Org-Wide Enablement",
+          text: "Authored the company's foundational internal AI usage & ethics policy and led technical training for 60+ employees on Microsoft Copilot workflows to standardize safe, high-leverage AI adoption across departments.",
+        },
+      ],
+    },
     {
       title: "Software Engineer",
       company: "Crown Castle",
@@ -46,22 +127,6 @@ export default function Home() {
         "Updated regulatory application that identified environmental hazards, utilizing Asyncpg and Asyncio in a FastAPI backend to process multiple requests, taking runs from 1-2 minutes to 3-5 seconds wait",
         "Engineered and managed scalable AWS infrastructure (EC2, S3, RDS) and CI/CD pipelines to ensure 24/7 availability for client-facing applications",
         "Improved feature stability for high-traffic applications by identifying and resolving P99, P75 latency bottlenecks using Datadog RUM",
-      ],
-    },
-    {
-      title: "Software Engineer",
-      company: "Personal Project - I Spy AI",
-      siteLink: "https://ispyai.io/",
-      period: "December 2025 - Present",
-      summary:
-        "Leveraging full-stack development tools to create scalable web app. The web app called I Spy AI uses advanced OpenCV techniques to analyze images to determine the authenticity of an image",
-      responsibilities: [
-        "Optimized cloud resource allocation through proactive monitoring, ensuring 24/7 application availability while minimizing operational overhead for high-traffic image processing",
-        "Engineered a robust OpenCV-based analysis engine capable of identifying synthetic image patterns, utilizing deep research into generative AI architectures to improve detection authenticity",
-        "Accelerated feature iteration through automated CI/CD pipelines and secured user data by implementing a multi-tier micro-service authentication architecture",
-        "Executed a rapid 3-month product lifecycle from initial concept to full production deployment, delivering a high-performance MVP for AI-generated content detection",
-        "Implemented secure account authentication and micro-service route authentication",
-        "Increased visitor retention through data-driven UI iterations, utilizing PostHog analytics to identify and resolve user friction points",
       ],
     },
     {
@@ -118,6 +183,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-20"></div>
+        <HeroParticles />
         <div className="max-w-6xl mx-auto text-center relative">
           <div className="mb-8">
             <h1 className="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
@@ -141,9 +207,16 @@ export default function Home() {
             >
               View LinkedIn
             </Link>
-            <a className="button-primary" href="/resume" download>
+            {/* Disabled while the resume PDF is being updated. To re-enable, restore:
+                <a className="button-primary" href="/resume" download>Get Resume</a> */}
+            <button
+              type="button"
+              className="button-primary"
+              disabled
+              title="Resume is being updated, check back soon"
+            >
               Get Resume
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -230,13 +303,6 @@ export default function Home() {
                     {job.title}
                   </h3>
                   <h3 className="text-xl text-gray-300 mb-2">{job.company} </h3>
-                  {job.siteLink && (
-                    <h5>
-                      <a href="https://ispyai.io/" className="text-emerald-700">
-                        ispyai.io
-                      </a>
-                    </h5>
-                  )}
                   <p className="text-gray-500 font-medium mb-4">{job.period}</p>
                   {job.summary && (
                     <span className="text-lg text-gray-400 italic leading-relaxed">
@@ -251,7 +317,18 @@ export default function Home() {
                       className="flex items-start text-gray-300 leading-relaxed"
                     >
                       <span className="w-1.5 h-1.5 bg-gray-500 rounded-full mr-4 mt-2 shrink-0"></span>
-                      <span className="text-wrap:wrap">{responsibility}</span>
+                      <span className="text-wrap:wrap">
+                        {typeof responsibility === "string" ? (
+                          responsibility
+                        ) : (
+                          <>
+                            <strong className="text-white">
+                              {responsibility.heading}:
+                            </strong>{" "}
+                            {responsibility.text}
+                          </>
+                        )}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -269,40 +346,21 @@ export default function Home() {
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text-accent leading-tight">
             Skills & Technologies
           </h2>
-          <div className="flex flex-wrap gap-3 justify-center mb-20">
-            {skills.map((skill, index) => (
-              <span key={index} className="skill-tag">
-                {skill}
-              </span>
+          <div className="grid md:grid-cols-2 gap-8">
+            {skillCategories.map((category) => (
+              <div key={category.title} className="card text-center">
+                <h3 className="text-xl font-semibold mb-6 text-white">
+                  {category.title}
+                </h3>
+                <div className="flex flex-wrap gap-3 justify-center">
+                  {category.skills.map((skill) => (
+                    <span key={skill} className="skill-tag">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="card text-center">
-              <h3 className="text-xl font-semibold mb-4 text-white">
-                Frontend
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                React, JavaScript, TypeScript, HTML5, CSS3, Responsive Design
-              </p>
-            </div>
-            <div className="card text-center">
-              <h3 className="text-xl font-semibold mb-4 text-white">Backend</h3>
-              <p className="text-gray-400 leading-relaxed">
-                Express, FastAPI, Python, Next.JS, REST APIs, PL/SQL, Database
-                Design
-              </p>
-            </div>
-            <div className="card text-center">
-              <h3 className="text-xl font-semibold mb-4 text-white">
-                Cloud & DevOps
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                AWS (EC2, S3, RDS), Digital Ocean,
-                <br />
-                Linux/Unix, Containerization, Git
-              </p>
-            </div>
           </div>
         </div>
       </section>
