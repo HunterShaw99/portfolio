@@ -9,9 +9,9 @@ import Link from "next/link";
 // A bullet is either plain text or a bolded heading followed by text.
 type Responsibility = string | { heading: string; text: string };
 
-type Job = {
+type Entry = {
   title: string;
-  company: string;
+  organization: string;
   period: string;
   summary?: string;
   responsibilities: Responsibility[];
@@ -20,12 +20,46 @@ type Job = {
 export default function Home() {
   const skillCategories = [
     {
+      title: "AI & Architecture",
+      skills: [
+        "Azure AI Foundry",
+        "Microsoft Copilot Studio",
+        "Model Context Protocol (MCP)",
+        "Autonomous Agents",
+        "OpenAI",
+        "Claude Code",
+        "Multi-Schema RBAC",
+        "ERP Integrations",
+        "REST APIs",
+        "GIS",
+        "Authentication",
+        "Feature Ownership",
+        "Agile",
+        "ADO/Jira",
+        "Git",
+      ],
+    },
+    {
+      title: "Cloud & DevOps",
+      skills: [
+        "Azure (Container Apps, ACR, Database for PostgreSQL, VNet, Blob Storage, Entra ID/SSO)",
+        "AWS (EC2, S3, RDS, Aurora)",
+        "GitHub Actions (Federated Credentials)",
+        "CI/CD (Harness)",
+        "Docker",
+        "Kubernetes",
+        "DigitalOcean",
+        "Linux/Unix",
+        "Datadog",
+      ],
+    },
+    {
       title: "Languages & DBs",
       skills: [
         "TypeScript",
         "JavaScript",
         "Python",
-        "PostgreSQL",
+        "PostgreSQL/RDBMS",
         "PL/SQL",
         "HTML/CSS",
         "Java",
@@ -44,57 +78,27 @@ export default function Home() {
         "llama.cpp",
         "pytest",
         "Vitest",
-      ],
-    },
-    {
-      title: "Cloud & DevOps",
-      skills: [
-        "Azure (Container Apps, ACR, Database for PostgreSQL, VNet, Blob Storage, Entra ID/SSO)",
-        "AWS (EC2, S3, RDS, Aurora)",
-        "GitHub Actions (Federated Credentials)",
-        "CI/CD (Harness)",
-        "Docker",
-        "Kubernetes",
-        "DigitalOcean",
-        "Linux/Unix",
-        "Datadog",
-      ],
-    },
-    {
-      title: "AI Architecture",
-      skills: [
-        "Azure AI Foundry",
-        "Microsoft Copilot Studio",
-        "Model Context Protocol (MCP)",
-        "OpenAI",
-        "Claude Code",
-        "ERP Integrations",
-        "REST APIs",
-        "GIS",
-        "Authentication",
-        "Feature Ownership",
-        "Agile",
-        "Git",
-        "Jira",
+        "Web Design",
+        "SEO",
       ],
     },
   ];
 
-  const workExperience: Job[] = [
+  const workExperience: Entry[] = [
     {
       title: "AI Workflow Architect | Lead Full-Stack & Cloud Engineer",
-      company: "HDS Brands",
+      organization: "HDS Brands",
       period: "June 2026 - Present",
       summary:
-        "Spearheaded the 0-to-1 digital transformation for a 134-employee organization, replacing manual spreadsheet-driven operations with a foundational Azure cloud infrastructure and a suite of AI-powered internal and client-facing web applications.",
+        "Spearheaded the 0-to-1 digital transformation for a 134-employee organization, replacing manual, spreadsheet-driven operations with foundational Azure cloud infrastructure and a suite of AI-powered internal and client-facing platforms.",
       responsibilities: [
         {
           heading: "Enterprise Fulfillment & AI CSR Platform",
-          text: "Architected and launched a full-stack giveaway and inventory fulfillment engine (Next.js, TypeScript, React, FastAPI) for enterprise clients including Burns & McDonnell, featuring live redemption analytics, administrative inventory controls, and an Azure AI Foundry Customer Service Representative (CSR) agent that reduced client leadership execution time by 96% (from up to 3 business days to 1 hour) and freed the internal digital department from all-hands-on-deck support during a live event.",
+          text: "Architected and launched a full-stack giveaway and inventory fulfillment engine (Next.js, TypeScript, React, FastAPI) for enterprise clients including Burns & McDonnell—serving ~22,000 employees across two back-to-back events and absorbing peak bursts of up to 8,000 users in the first hour—with live redemption analytics, administrative inventory controls, and an Azure AI Foundry Customer Service Representative (CSR) agent that reduced client leadership execution time by 96% (from 3 days to 1 hour) and freed the internal digital department from all-hands-on-deck live event support.",
         },
         {
-          heading: "Trade Show Apps & AI Proposal Engine",
-          text: "Engineered a mobile-ready trade show web app with QR code booth scanning and Azure Blob Storage integration, pairing real-time attendee interest capture with an AI proposal agent to auto-generate custom sales packages and surface top-30 product demand insights for bulk purchasing & cost savings.",
+          heading: "Trade Show App & AI Proposal Engine",
+          text: "Engineered a mobile-ready trade show platform with QR code booth scanning and Azure Blob Storage integration, pairing real-time attendee interest capture with an AI proposal agent to auto-generate custom sales packages and surface top-30 product demand insights for bulk-purchasing cost savings.",
         },
         {
           heading: "ERP Financial Reporting Engine",
@@ -106,42 +110,121 @@ export default function Home() {
         },
         {
           heading: "Multi-Schema Database Isolation",
-          text: "Architected a centralized Azure Database for PostgreSQL instance utilizing isolated per-application schemas and least-privilege RBAC roles across microservices, background workers, and AI agents to minimize security risks.",
+          text: "Architected a centralized Azure Database for PostgreSQL instance utilizing isolated per-application schemas and least-privilege RBAC roles across microservices, background workers, and AI agents to minimize security blast radius.",
         },
         {
           heading: "AI Governance & Org-Wide Enablement",
-          text: "Authored the company's foundational internal AI usage & ethics policy and led technical training for 60+ employees on Microsoft Copilot workflows to standardize safe, high-leverage AI adoption across departments.",
+          text: "Authored the company's foundational Internal AI Usage & Ethics Policy and led technical training for 60+ employees on Microsoft Copilot workflows to standardize safe, high-leverage AI adoption across departments.",
         },
       ],
     },
     {
       title: "Software Engineer",
-      company: "Crown Castle",
+      organization: "Crown Castle",
       period: "July 2022 - February 2026",
       summary:
-        "Leveraging full-stack development tools to create scalable web applications and GIS solutions that drive business value and operational efficiency.",
+        "Engineered high-throughput geospatial analytics platforms, computer vision POCs, and automated backend workflows on AWS to accelerate enterprise telecommunications operations.",
       responsibilities: [
-        "Engineered a geospatial demand analytics platform that identified 500+ new tower build locations and drove 200+ submitted orders. Architected the backend to support real-time spatial analysis of 1B+ rows in an AWS-hosted PostgreSQL database , utilizing Databricks for multi-TB ETL and S3-cached vector tiles to maintain sub-second query latency for sales engineers",
-        "Eliminated manual field review costs by developing an AI-driven competitor discovery POC, using AWS Rekognition to automate market share identification on wireless towers",
-        "Accelerated the sales cycle by 99% through the automation of complex fiber routing logic using Python and REST APIs. Reduced manual engineering efforts from weeks to 5-10 minutes, enabling the sales team to scale output and capture market opportunities faster",
-        "Updated regulatory application that identified environmental hazards, utilizing Asyncpg and Asyncio in a FastAPI backend to process multiple requests, taking runs from 1-2 minutes to 3-5 seconds wait",
-        "Engineered and managed scalable AWS infrastructure (EC2, S3, RDS) and CI/CD pipelines to ensure 24/7 availability for client-facing applications",
-        "Improved feature stability for high-traffic applications by identifying and resolving P99, P75 latency bottlenecks using Datadog RUM",
-      ],
-    },
-    {
-      title: "Software Engineer",
-      company: "Personal Project - Portfolio Website",
-      period: "August 2025 - Present",
-      summary:
-        "Designed and developed a modern, responsive portfolio website showcasing professional experience and technical expertise using Next.js and contemporary web technologies, and the ability to create polished, production-ready applications.",
-      responsibilities: [
-        "Developed a professional platform using Next.js and Docker, implementing advanced CSS and animations to demonstrate technical depth and modern design standards",
-        "Hardened site security by architecting a Base64-encoded contact system to mitigate automated bot scraping and protect user data integrity",
-        "Leveraged Next.js performance features to optimize responsiveness and load times, ensuring a seamless experience across mobile and desktop devices",
+        {
+          heading: "Geospatial Platform",
+          text: "Engineered a geospatial demand analytics platform that identified 500+ tower locations and drove 200+ submitted orders, leveraging Databricks multi-TB ETL, an AWS PostgreSQL backend, and S3-cached vector tiles to process 1B+ rows with sub-second latency.",
+        },
+        {
+          heading: "AI & Machine Learning",
+          text: "Eliminated manual field review costs by developing an AI-driven competitor discovery POC using AWS Rekognition to automate market share identification on wireless towers.",
+        },
+        {
+          heading: "Automation & Sales Acceleration",
+          text: "Accelerated the sales cycle by 99%—slashing manual fiber routing engineering efforts from weeks to 5–10 minutes—by building automated routing logic with Python and REST APIs.",
+        },
+        {
+          heading: "Backend Performance",
+          text: "Optimized a regulatory hazard application's FastAPI backend using Asyncio and Asyncpg, reducing processing times from 2 minutes to under 5 seconds for concurrent requests.",
+        },
+        {
+          heading: "DevOps & Infrastructure",
+          text: "Engineered scalable AWS infrastructure (EC2, S3, RDS) and automated CI/CD pipelines to ensure 24/7 availability for client-facing applications.",
+        },
+        {
+          heading: "Observability & Optimization",
+          text: "Improved feature stability for high-traffic applications by identifying and resolving P95/P99 latency bottlenecks through Datadog RUM.",
+        },
       ],
     },
   ];
+
+  const projects: Entry[] = [
+    {
+      title: "Home Server / LLM Architect",
+      organization: "Edge AI & Private Infrastructure",
+      period: "December 2025 - Present",
+      summary:
+        "Architected a private, self-hosted local inference stack to run production-grade open-weight LLMs on edge hardware with real-time throughput and zero third-party API dependency.",
+      responsibilities: [
+        {
+          heading: "Local Inference Engine",
+          text: "Reduced AI operational overhead by architecting a high-performance local inference engine, achieving 24 tokens/sec on a 35B model through Q6_K quantization and CUDA kernel tuning.",
+        },
+        {
+          heading: "Quantization & Latency Tuning",
+          text: "Implemented Unsloth-optimized GGUF (Q6_K quantization) to maintain near-native model intelligence while drastically reducing memory overhead and latency.",
+        },
+        {
+          heading: "Edge Hardware Optimization",
+          text: "Configured llama.cpp to leverage Jetson-specific CUDA kernels, optimizing VRAM allocation to ensure stable, real-time performance for household AI assistants.",
+        },
+      ],
+    },
+    {
+      title: "Full-Stack Engineer",
+      organization: "Portfolio (huntershaw.dev)",
+      period: "August 2025 - Present",
+      summary:
+        "Designed and containerized a production portfolio platform built with Next.js and Docker, emphasizing responsive performance, clean UX, and hardened contact workflows.",
+      responsibilities: [
+        "Developed a professional platform using Next.js and Docker, implementing custom CSS and interactive canvas animations to demonstrate technical depth and modern design standards.",
+        "Hardened site security by architecting a Base64-encoded contact system to mitigate automated bot scraping and protect user data integrity.",
+        "Leveraged Next.js performance features to optimize responsiveness and load times, ensuring a seamless experience across mobile and desktop devices.",
+      ],
+    },
+  ];
+
+  const renderEntryCard = (entry: Entry, index: number) => (
+    <div key={index} className="card">
+      <div className="mb-8">
+        <h3 className="text-3xl font-bold text-white mb-3">{entry.title}</h3>
+        <h3 className="text-xl text-gray-300 mb-2">{entry.organization}</h3>
+        <p className="text-gray-500 font-medium mb-4">{entry.period}</p>
+        {entry.summary && (
+          <p className="text-lg text-gray-400 italic leading-relaxed">
+            {entry.summary}
+          </p>
+        )}
+      </div>
+      <div className="space-y-5">
+        {entry.responsibilities.map((responsibility, idx) => (
+          <div
+            key={idx}
+            className="flex items-start text-gray-300 leading-relaxed"
+          >
+            <span className="w-1.5 h-1.5 bg-gray-500 rounded-full mr-4 mt-2 shrink-0"></span>
+            <span>
+              {typeof responsibility === "string" ? (
+                responsibility
+              ) : (
+                <>
+                  <strong className="text-white">
+                    {responsibility.heading}:
+                  </strong>{" "}
+                  {responsibility.text}
+                </>
+              )}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
@@ -162,6 +245,12 @@ export default function Home() {
                 className="text-gray-400 hover:text-white transition-colors text-sm font-medium"
               >
                 Experience
+              </a>
+              <a
+                href="#projects"
+                className="text-gray-400 hover:text-white transition-colors text-sm font-medium"
+              >
+                Projects
               </a>
               <a
                 href="#skills"
@@ -189,10 +278,14 @@ export default function Home() {
             <h1 className="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
               <span className="gradient-text">Hunter M. Shaw</span>
             </h1>
+            <p className="text-lg md:text-xl font-medium text-gray-200 tracking-wide mb-4">
+              AI Workflow Architect | Lead Full-Stack &amp; Cloud Engineer
+            </p>
             <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-4xl mx-auto leading-relaxed">
-              Full-Stack Software Engineer specializing in React, JavaScript,
-              and AWS. Building scalable web applications and GIS solutions that
-              drive business value.
+              Architecting governance-first AI systems, autonomous workflows,
+              and high-throughput cloud platforms across Azure and AWS—cutting
+              operational turnarounds by 96–99% and scaling data engines past
+              1B+ rows at sub-second latency.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -207,16 +300,9 @@ export default function Home() {
             >
               View LinkedIn
             </Link>
-            {/* Disabled while the resume PDF is being updated. To re-enable, restore:
-                <a className="button-primary" href="/resume" download>Get Resume</a> */}
-            <button
-              type="button"
-              className="button-primary"
-              disabled
-              title="Resume is being updated, check back soon"
-            >
+            <a className="button-primary" href="/resume" download>
               Get Resume
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -230,15 +316,18 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
               <p className="text-lg text-gray-300 leading-relaxed">
-                I&#39;m a passionate software engineer with over 3 years of
-                experience developing full-stack web applications at Crown
-                Castle. I specialize in creating scalable solutions using modern
-                technologies like React, JavaScript, and AWS.
+                I&#39;m an AI Workflow Architect and Lead Full-Stack &amp; Cloud
+                Engineer with 5+ years of experience driving 0-to-1 enterprise
+                cloud modernization, governance-first AI systems, and
+                high-throughput backend architectures across Azure and AWS.
               </p>
               <p className="text-lg text-gray-300 leading-relaxed">
-                My expertise lies in building GIS web applications and
-                data-driven solutions that help organizations make informed
-                decisions and optimize their operations.
+                Beyond shipping production web platforms, I design end-to-end
+                intelligent systems—from autonomous agents in Azure AI Foundry
+                and Microsoft Copilot Studio to isolated multi-schema cloud
+                infrastructure, ERP integrations, billion-row geospatial
+                pipelines, and quantized local LLM inference engines on edge
+                hardware.
               </p>
               <div className="space-y-3 pt-4">
                 <div className="flex items-center text-gray-300">
@@ -270,11 +359,12 @@ export default function Home() {
               </h3>
               <div className="space-y-4">
                 {[
-                  "Full-Stack Web Development",
-                  "GIS Web Applications",
-                  "AWS Cloud Solutions",
-                  "Agile Development",
-                  "Thought Leadership",
+                  "Agentic AI Systems & Governance",
+                  "0-to-1 Cloud & Security Architecture (Azure & AWS)",
+                  "High-Throughput Backends & Data Platforms",
+                  "Edge AI & Local LLM Inference",
+                  "Enterprise Integrations & Full-Stack Systems",
+                  "Org-Wide AI Enablement & Technical Leadership",
                 ].map((strength, index) => (
                   <div key={index} className="flex items-center text-gray-300">
                     <span className="w-1.5 h-1.5 bg-gray-400 rounded-full mr-4"></span>
@@ -296,44 +386,21 @@ export default function Home() {
             Experience
           </h2>
           <div className="space-y-12">
-            {workExperience.map((job, index) => (
-              <div key={index} className="card">
-                <div className="mb-8">
-                  <h3 className="text-3xl font-bold text-white mb-3">
-                    {job.title}
-                  </h3>
-                  <h3 className="text-xl text-gray-300 mb-2">{job.company} </h3>
-                  <p className="text-gray-500 font-medium mb-4">{job.period}</p>
-                  {job.summary && (
-                    <span className="text-lg text-gray-400 italic leading-relaxed">
-                      {job.summary}
-                    </span>
-                  )}
-                </div>
-                <div className="space-y-5 text-wrap: balance">
-                  {job.responsibilities.map((responsibility, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start text-gray-300 leading-relaxed"
-                    >
-                      <span className="w-1.5 h-1.5 bg-gray-500 rounded-full mr-4 mt-2 shrink-0"></span>
-                      <span className="text-wrap:wrap">
-                        {typeof responsibility === "string" ? (
-                          responsibility
-                        ) : (
-                          <>
-                            <strong className="text-white">
-                              {responsibility.heading}:
-                            </strong>{" "}
-                            {responsibility.text}
-                          </>
-                        )}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {workExperience.map((job, index) => renderEntryCard(job, index))}
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider"></div>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text-accent leading-tight">
+            Projects
+          </h2>
+          <div className="space-y-12">
+            {projects.map((project, index) => renderEntryCard(project, index))}
           </div>
         </div>
       </section>
@@ -374,8 +441,9 @@ export default function Home() {
             Let&#39;s Connect
           </h2>
           <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-            I&#39;m always interested in discussing new opportunities and
-            exciting projects.
+            Interested in building production AI systems, modernizing cloud
+            architecture, or discussing high-impact engineering leadership?
+            Let&#39;s connect.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6 max-w-2xl mx-auto px-4 sm:px-0">
             <ContactModal />
