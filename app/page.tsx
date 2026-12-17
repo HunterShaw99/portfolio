@@ -1,7 +1,7 @@
 "use client";
 
 import ContactModal from "@/app/components/ContactModal";
-import HeroParticles from "@/app/components/HeroParticles";
+import ConstellationBackground from "@/app/components/ConstellationBackground";
 import { BriefcaseIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import Link from "next/link";
@@ -228,6 +228,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white">
+      <ConstellationBackground />
+
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-4">
@@ -272,7 +274,6 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-20"></div>
-        <HeroParticles />
         <div className="max-w-6xl mx-auto text-center relative">
           <div className="mb-8">
             <h1 className="text-6xl md:text-8xl font-bold mb-6 tracking-tight">
@@ -308,7 +309,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-24 px-6">
+      <section id="about" className="relative py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text-accent leading-tight">
             About Me
@@ -377,10 +378,10 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="section-divider"></div>
+      <div className="relative section-divider"></div>
 
       {/* Experience Section */}
-      <section id="experience" className="py-24 px-6">
+      <section id="experience" className="relative py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text-accent leading-tight">
             Experience
@@ -391,10 +392,10 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="section-divider"></div>
+      <div className="relative section-divider"></div>
 
       {/* Projects Section */}
-      <section id="projects" className="py-24 px-6">
+      <section id="projects" className="relative py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text-accent leading-tight">
             Projects
@@ -405,10 +406,10 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="section-divider"></div>
+      <div className="relative section-divider"></div>
 
       {/* Skills Section */}
-      <section id="skills" className="py-24 px-6">
+      <section id="skills" className="relative py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text-accent leading-tight">
             Skills & Technologies
@@ -432,10 +433,10 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="section-divider"></div>
+      <div className="relative section-divider"></div>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 px-6">
+      <section id="contact" className="relative py-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-8 gradient-text-accent leading-tight">
             Let&#39;s Connect
