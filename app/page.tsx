@@ -86,35 +86,25 @@ export default function Home() {
 
   const workExperience: Entry[] = [
     {
-      title: "AI Workflow Architect | Lead Full-Stack & Cloud Engineer",
+      title: "Lead Full-Stack & Cloud Engineer",
       organization: "HDS Brands",
       period: "June 2026 - Present",
-      summary:
-        "Spearheaded the 0-to-1 digital transformation for a 134-employee organization, replacing manual, spreadsheet-driven operations with foundational Azure cloud infrastructure and a suite of AI-powered internal and client-facing platforms.",
       responsibilities: [
         {
-          heading: "Enterprise Fulfillment & AI CSR Platform",
-          text: "Architected and launched a full-stack giveaway and inventory fulfillment engine (Next.js, TypeScript, React, FastAPI) for enterprise clients including Burns & McDonnell—serving ~22,000 employees across two back-to-back events and absorbing peak bursts of up to 8,000 users in the first hour—with live redemption analytics, administrative inventory controls, and an Azure AI Foundry Customer Service Representative (CSR) agent that reduced client leadership execution time by 96% (from 3 days to 1 hour) and freed the internal digital department from all-hands-on-deck live event support.",
+          heading: "High-Burst Fulfillment Platform",
+          text: "Architected a full-stack web application (Next.js, TypeScript, React, FastAPI, PostgreSQL) serving ~22,000 users across two enterprise launches (including Burns & McDonnell) and absorbing peak traffic bursts of 8,000 users/hour with real-time redemption analytics and inventory controls.",
         },
         {
-          heading: "Trade Show App & AI Proposal Engine",
-          text: "Engineered a mobile-ready trade show platform with QR code booth scanning and Azure Blob Storage integration, pairing real-time attendee interest capture with an AI proposal agent to auto-generate custom sales packages and surface top-30 product demand insights for bulk-purchasing cost savings.",
+          heading: "Production AI Support Agent",
+          text: "Built an Azure AI Foundry customer support agent integrated into the fulfillment platform, reducing client execution turnaround by 96% (3 days to 1 hour) and eliminating manual live-event support escalations.",
         },
         {
-          heading: "ERP Financial Reporting Engine",
-          text: "Built an automated financial reporting platform integrated directly with the company's ERP system to ingest historical order data, power interactive customer dashboards, and execute scheduled push-reporting workflows.",
+          heading: "Mobile Trade Show & Proposal Engine",
+          text: "Engineered a mobile-ready web app with QR code scanning and Azure Blob Storage, pairing real-time attendee capture with an AI proposal agent to auto-generate sales packages and surface top-30 product demand insights.",
         },
         {
-          heading: "0-to-1 Azure Cloud & Security Architecture",
-          text: "Designed the company's foundational cloud environment using Azure VNet, Azure Container Registry (ACR), and Azure Container Apps, implementing Microsoft Entra ID (SSO) and GitHub Actions CI/CD pipelines with secretless federated credentials.",
-        },
-        {
-          heading: "Multi-Schema Database Isolation",
-          text: "Architected a centralized Azure Database for PostgreSQL instance utilizing isolated per-application schemas and least-privilege RBAC roles across microservices, background workers, and AI agents to minimize security blast radius.",
-        },
-        {
-          heading: "AI Governance & Org-Wide Enablement",
-          text: "Authored the company's foundational Internal AI Usage & Ethics Policy and led technical training for 60+ employees on Microsoft Copilot workflows to standardize safe, high-leverage AI adoption across departments.",
+          heading: "ERP Reporting & Cloud Architecture",
+          text: "Built an automated ERP financial reporting platform with scheduled push reporting, and established foundational Azure infrastructure (Container Apps, ACR, VNet, Entra ID SSO, secretless GitHub Actions CI/CD) with multi-schema PostgreSQL isolation and least-privilege RBAC.",
         },
       ],
     },
@@ -122,32 +112,26 @@ export default function Home() {
       title: "Software Engineer",
       organization: "Crown Castle",
       period: "July 2022 - February 2026",
-      summary:
-        "Engineered high-throughput geospatial analytics platforms, computer vision POCs, and automated backend workflows on AWS to accelerate enterprise telecommunications operations.",
       responsibilities: [
         {
-          heading: "Geospatial Platform",
-          text: "Engineered a geospatial demand analytics platform that identified 500+ tower locations and drove 200+ submitted orders, leveraging Databricks multi-TB ETL, an AWS PostgreSQL backend, and S3-cached vector tiles to process 1B+ rows with sub-second latency.",
+          heading: "Geospatial Analytics at Scale",
+          text: "Engineered a geospatial demand analytics platform (Databricks multi-TB ETL, AWS PostgreSQL, S3-cached vector tiles) processing 1B+ rows at sub-second latency, identifying 500+ tower locations and driving 200+ submitted orders.",
         },
         {
-          heading: "AI & Machine Learning",
-          text: "Eliminated manual field review costs by developing an AI-driven competitor discovery POC using AWS Rekognition to automate market share identification on wireless towers.",
+          heading: "Backend Performance Optimization",
+          text: "Refactored a regulatory hazard FastAPI service using Asyncio and Asyncpg, cutting concurrent request processing time from 2 minutes to under 5 seconds.",
         },
         {
-          heading: "Automation & Sales Acceleration",
-          text: "Accelerated the sales cycle by 99%—slashing manual fiber routing engineering efforts from weeks to 5–10 minutes—by building automated routing logic with Python and REST APIs.",
+          heading: "Workflow Automation",
+          text: "Accelerated sales engineering cycles by 99% (weeks to 5–10 minutes) by building automated fiber routing services with Python and REST APIs.",
         },
         {
-          heading: "Backend Performance",
-          text: "Optimized a regulatory hazard application's FastAPI backend using Asyncio and Asyncpg, reducing processing times from 2 minutes to under 5 seconds for concurrent requests.",
+          heading: "Observability & Reliability",
+          text: "Resolved P95/P99 latency bottlenecks across high-traffic applications using Datadog RUM, and maintained 24/7 availability via scalable AWS infrastructure (EC2, S3, RDS) and automated CI/CD pipelines.",
         },
         {
-          heading: "DevOps & Infrastructure",
-          text: "Engineered scalable AWS infrastructure (EC2, S3, RDS) and automated CI/CD pipelines to ensure 24/7 availability for client-facing applications.",
-        },
-        {
-          heading: "Observability & Optimization",
-          text: "Improved feature stability for high-traffic applications by identifying and resolving P95/P99 latency bottlenecks through Datadog RUM.",
+          heading: "Applied Computer Vision",
+          text: "Prototyped an AWS Rekognition competitor-discovery pipeline to automate market share identification on wireless towers and reduce manual field review costs.",
         },
       ],
     },
