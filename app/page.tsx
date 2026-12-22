@@ -302,7 +302,7 @@ export default function Home() {
             <div className="space-y-6">
               <p className="text-lg text-gray-300 leading-relaxed">
                 I&#39;m an AI Workflow Architect and Lead Full-Stack &amp; Cloud
-                Engineer with 5+ years of experience driving 0-to-1 enterprise
+                Engineer with 4+ years of experience driving 0-to-1 enterprise
                 cloud modernization, governance-first AI systems, and
                 high-throughput backend architectures across Azure and AWS.
               </p>
